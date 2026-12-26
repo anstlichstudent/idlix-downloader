@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>IDLIX Downloader</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div id="app">
+      <header class="topbar">
+        <div class="brand"><strong>IDLIX</strong> Downloader</div>
+        <button id="folder" title="Buka folder unduhan" aria-label="Buka folder unduhan">
+          <svg viewBox="0 0 24 24"><path d="M3 19V5a1 1 0 0 1 1-1h5l2 3h9a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1Z M3 10h18"/></svg>
+        </button>
+      </header>
+
+      <main>
+        <section id="page-card" class="card">
+          <div id="page-loading" class="muted">Memeriksa halaman…</div>
+
+          <div id="page-empty" class="hidden">
+            <p class="empty-title" id="empty-title">Buka halaman film atau series IDLIX</p>
+            <p class="muted small" id="empty-desc">
+              Contoh: <code>/movie/&lt;judul&gt;</code> atau <code>/series/&lt;judul&gt;/season/1/episode/1</code>.
+              Lalu klik ikon extension ini lagi.
+            </p>
+          </div>
+
+          <div id="page-form" class="hidden">
+            <div class="hero">
+              <img id="art" alt="" referrerpolicy="no-referrer" hidden>
+              <div class="page-kind" id="page-kind"></div>
+              <h1 class="title" id="page-title"></h1>
+              <div class="meta"><span id="rating" hidden></span><span id="page-meta"></span></div>
+            </div>
+
+            <div id="series-fields" class="hidden">
+              <label class="field">
+                <span>Musim</span>
+                <select id="season-select"></select>
+              </label>
+              <label class="field">
+                <span>Episode</span>
+                <select id="episode-select"></select>
+              </label>
+            </div>
+
+            <div class="row"><h2 id="quality-label">Kualitas video</h2><span id="estimate-line" aria-live="polite"></span></div>
+            <div id="quality-select" role="radiogroup" aria-labelledby="quality-label">
+              <label><input type="radio" name="quality" value="1080" checked><b>1080p</b> Full HD</label>
+              <label><input type="radio" name="quality" value="720"><b>720p</b> HD</label>
+            </div>
+            <button id="download-btn" class="btn primary" type="button">
+              <svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3q0 2 2 2h12q2 0 2-2v-3"/></svg>
+              <span id="download-label">Unduh MP4</span>
+            </button>
+            <div class="caption"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M6 11h2m4 0h6M6 15h7m3 0h2"/></svg>Subtitle Indonesia otomatis disertakan jika tersedia</div>
+          </div>
+        </section>
+
+        <div id="page-note" role="status" class="note hidden"></div>
+        <section class="queue-section">
+          <div class="row">
+            <h2>Antrean unduhan</h2>
+            <span id="queue-count" class="muted small"></span>
+          </div>
+          <div id="queue-empty" class="queue-empty"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h7m7-7v9m-3-3 3 3 3-3"/></svg>Belum ada unduhan</div>
+          <ul id="queue-list" class="queue-list"></ul>
+        </section>
+      </main>
+
+    </div>
+    <script src="popup.js" type="module"></script>
+  </body>
+</html>

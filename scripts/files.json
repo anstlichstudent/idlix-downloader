@@ -1,0 +1,22 @@
+[
+  "manifest.json",
+  "PRIVACY.md",
+  "icons/icon16.png",
+  "icons/icon32.png",
+  "icons/icon48.png",
+  "icons/icon128.png",
+  "src/background.js",
+  "src/content.js",
+  "src/lib/MUX-LICENSE.txt",
+  "src/lib/mux.min.js",
+  "src/lib/boxes.js",
+  "src/lib/flat.js",
+  "src/lib/playlist.js",
+  "src/lib/policy.js",
+  "src/lib/util.js",
+  "src/offscreen/offscreen.html",
+  "src/offscreen/offscreen.js",
+  "src/popup/popup.html",
+  "src/popup/popup.css",
+  "src/popup/popup.js"
+]
