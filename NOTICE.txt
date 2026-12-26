@@ -1,0 +1,17 @@
+IDLIX Downloader
+Copyright (C) 2026 anstlichstudent
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, version 3 only (GPL-3.0-only).
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See LICENSE.
+
+Source: https://github.com/anstlichstudent/idlix-downloader
+
+Third-party component: mux.js 6.3.0 (src/lib/mux.min.js)
+https://github.com/videojs/mux.js/tree/v6.3.0
+Distributed under the Apache License, Version 2.0.
+See src/lib/MUX-LICENSE.txt for its license.

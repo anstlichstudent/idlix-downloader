@@ -2,6 +2,7 @@
   "name": "idlix-downloader",
   "version": "1.3.0",
   "private": true,
+  "license": "GPL-3.0-only",
   "type": "module",
   "description": "Ekstensi Chrome untuk mengunduh film & episode dari IDLIX sebagai MP4 + subtitle Indonesia.",
   "scripts": {

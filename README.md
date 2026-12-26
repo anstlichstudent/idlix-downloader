@@ -2,6 +2,8 @@
 
 # IDLIX Downloader
 
+[![Lisensi: GPL v3](https://img.shields.io/badge/Lisensi-GPLv3-blue.svg)](LICENSE)
+
 Ekstensi Chrome dan Chromium untuk menyimpan **satu film atau episode sebagai MP4**. Jika tersedia, subtitle Indonesia disertakan di dalam video dan bisa dinyalakan atau dimatikan di pemutar.
 
 **Versi 1.3.0 · Kandidat rilis · Chrome/Chromium desktop 116+**
@@ -85,4 +87,12 @@ npm run build
 
 Untuk menjalankan tes saja, gunakan `npm test`. Data uji MP4 sintetis dapat dibuat ulang dengan `node tests/fixtures/generate.mjs`. Tes antrean memakai simulasi API Chrome. Sebelum rilis, uji juga pemasangan bersih, pembatalan, restart browser, unduhan penuh yang diizinkan, audio, subtitle, dan perpindahan posisi di VLC.
 
-Komponen pihak ketiga: [mux.js 6.3.0](https://github.com/videojs/mux.js), [Apache License 2.0](src/lib/MUX-LICENSE.txt).
+## Lisensi
+
+Hak cipta © 2026 anstlichstudent. Kode asli IDLIX Downloader menggunakan [GNU General Public License versi 3 saja](LICENSE) (`GPL-3.0-only`).
+
+Anda boleh menggunakan, mempelajari, mengubah, dan mendistribusikan perangkat lunak ini, termasuk untuk tujuan komersial. Jika membagikan versi modifikasi, pertahankan pemberitahuan hak cipta dan lisensi, tandai perubahan beserta tanggalnya, dan lisensikan karya turunan sesuai GPLv3. Jika membagikan versi biner, sediakan kode sumber yang sesuai menurut ketentuan GPLv3. Perubahan untuk penggunaan pribadi tidak wajib dipublikasikan.
+
+Perangkat lunak disediakan tanpa jaminan. Lisensi ini tidak memberikan hak atas film, subtitle, gambar, atau merek pihak ketiga.
+
+[mux.js 6.3.0](https://github.com/videojs/mux.js) tetap menggunakan [Apache License 2.0](src/lib/MUX-LICENSE.txt). Lihat juga [NOTICE.txt](NOTICE.txt).
