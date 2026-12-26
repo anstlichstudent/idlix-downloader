@@ -10,7 +10,7 @@ Proyek independen, tidak berafiliasi dengan IDLIX. Gunakan hanya untuk konten ya
 
 ## Pasang dalam 3 langkah
 
-1. **Unduh** `idlix-downloader-1.3.0.zip` dari [halaman Releases](../../releases). Jika rilis belum tersedia, gunakan **Code → Download ZIP** di halaman utama repositori.
+1. **[Unduh IDLIX Downloader 1.3.0 (.zip)](https://github.com/anstlichstudent/idlix-downloader/releases/download/v1.3.0/idlix-downloader-1.3.0.zip)** atau pilih paket dari [halaman Releases](https://github.com/anstlichstudent/idlix-downloader/releases). Pilih `idlix-downloader-1.3.0.zip`, bukan arsip *Source code*.
 2. **Ekstrak ZIP** ke folder tetap, misalnya `Documents/IDLIX-Downloader`. Cari folder yang langsung berisi `manifest.json`, `icons/`, dan `src/`. Untuk ZIP dari tombol Code, biasanya ada satu folder tambahan bernama `idlix-downloader-main`.
 3. Buka `chrome://extensions` di bilah alamat Chrome. Aktifkan **Developer mode / Mode developer**, klik **Load unpacked / Muat yang tidak dipaketkan**, lalu pilih folder yang berisi `manifest.json`.
 
