@@ -7,12 +7,14 @@ import { validItem, validRequest, allowedSender } from './lib/policy.js';
 const STORE_KEY = 'idlixQueue';
 const RUNNING_STATUSES = ['resolving', 'gate', 'downloading', 'saving'];
 const OFFSCREEN_PATH = 'src/offscreen/offscreen.html';
+const STARTING = 'Menyiapkan antrean…';
 
 /** @type {Array<any>} */
 let queue = [];
 let activeId = null;
 let initPromise = null;
 let pumping = false;
+let startupTimer;
 let badgeText = '';
 /** @type {Map<number, {itemId: string, kind: 'video'|'vtt'}>} */
 const pendingDownloads = new Map();
@@ -155,7 +157,7 @@ async function pump() {
   try {
     activeId = next.id;
     next.status = 'resolving';
-    next.phase = 'Menyiapkan antrean…';
+    next.phase = STARTING;
     next.error = null;
     next.progress = null;
     next.gateEndsAt = null;
@@ -171,7 +173,15 @@ async function pump() {
     const engineId = await ensureOffscreen();
     if (next.cancelRequested) return await markCanceled(next);
     const res = await sendToOffscreen({ type: 'PROCESS', engineId, item: clone(next) });
-    if (!res || !res.ok) throw new Error('Mesin unduhan tidak menerima perintah.');
+    if (activeId === next.id && next.phase === STARTING) {
+      if (!res?.ok) throw new Error('Mesin unduhan tidak menerima perintah.');
+      clearTimeout(startupTimer);
+      startupTimer = setTimeout(() => {
+        if (activeId === next.id && next.phase === STARTING) {
+          failItem(next, 'Mesin tidak mengirim status. Buka tab Mesin Unduhan lalu klik "Coba lagi".');
+        }
+      }, 10000);
+    }
   } catch (err) {
     const item = queue.find((i) => i.id === activeId);
     if (item) {
@@ -310,9 +320,22 @@ async function afterVideoDownloaded(item) {
 // Komunikasi dengan offscreen & popup
 // ---------------------------------------------------------------------------
 
+async function withTimeout(request, ms) {
+  let timer;
+  try {
+    return await Promise.race([
+      request,
+      new Promise(resolve => { timer = setTimeout(() => resolve(null), ms); }),
+    ]);
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 async function sendToOffscreen(msg) {
   try {
-    return await chrome.runtime.sendMessage({ target: 'offscreen', ...msg });
+    const request = chrome.runtime.sendMessage({ target: 'offscreen', ...msg });
+    return await withTimeout(request, msg.type === 'PING' ? 800 : 5000);
   } catch (e) {
     if (/Receiving end does not exist/i.test(errorMessage(e))) return null;
     throw e;
@@ -320,6 +343,7 @@ async function sendToOffscreen(msg) {
 }
 
 async function cleanupOffscreen(id) {
+  clearTimeout(startupTimer);
   try {
     await sendToOffscreen({ type: 'CLEANUP', id });
   } catch (e) {
@@ -345,7 +369,7 @@ async function ensureOffscreen() {
     const engine = await sendToOffscreen({ type: 'PING' });
     if (engine?.ok) return engine.engineId;
     if (!chrome.tabs?.create) throw new Error('Browser tidak mendukung tab mesin unduhan.');
-    await chrome.tabs.create({ url: chrome.runtime.getURL(OFFSCREEN_PATH), active: false });
+    await withTimeout(chrome.tabs.create({ url: chrome.runtime.getURL(OFFSCREEN_PATH), active: true }), 3000);
   } else if (!(await hasOffscreenDocument())) {
     try {
       await chrome.offscreen.createDocument({
@@ -357,12 +381,13 @@ async function ensureOffscreen() {
       if (!/single offscreen|already exists/i.test(errorMessage(e))) throw e;
     }
   }
-  for (let i = 0; i < 60; i++) {
+  const deadline = Date.now() + 8000;
+  while (Date.now() < deadline) {
     const res = await sendToOffscreen({ type: 'PING' });
     if (res?.ok) return res.engineId;
     await sleep(100);
   }
-  throw new Error('Dokumen latar belakang tidak merespons.');
+  throw new Error('Mesin tidak merespons. Biarkan tab Mesin Unduhan terbuka lalu klik "Coba lagi".');
 }
 
 // ---------------------------------------------------------------------------
@@ -571,6 +596,7 @@ async function handleMessage(msg) {
     case 'JOB_UPDATE': {
       const item = queue.find((i) => i.id === msg.id);
       if (!item || item.id !== activeId || item.status === 'saving') return { ok: true };
+      clearTimeout(startupTimer);
       if (msg.patch && typeof msg.patch === 'object') {
         for (const key of ['phase','status','estimate','quality','progress','serverTitle','fileName','gateEndsAt','subtitleNote']) {
           if (Object.hasOwn(msg.patch,key)) item[key] = msg.patch[key];

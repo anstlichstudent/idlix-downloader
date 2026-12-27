@@ -44,13 +44,34 @@ test('Tanpa offscreen, tab mesin menerima unduhan dan dipakai lagi saat mencoba 
   const {id}=await send({type:'ENQUEUE',item});
   await new Promise(resolve=>setTimeout(resolve,10));
   assert.equal((await state()).queue[0].error,null);
-  assert.deepEqual(tabs,[{url:base+engine,active:false}]);
+  assert.deepEqual(tabs,[{url:base+engine,active:true}]);
   assert.deepEqual(jobs,[id]);
   await send({type:'JOB_ERROR',id,error:'Terputus'},engine);
   await send({type:'RETRY',id});
   await new Promise(resolve=>setTimeout(resolve,10));
   assert.deepEqual(jobs,[id,id]);
   assert.equal(tabs.length,1);
+  await send({type:'JOB_UPDATE',id,patch:{phase:'Menyiapkan sesi pemutaran…'}},engine);
+});
+
+test('PING yang tidak dijawab tidak menghalangi pembukaan tab mesin',async()=>{
+  const {send,state}=await worker([],{offscreen:false});
+  let opened=false;
+  chrome.tabs={async create({active}){opened=active;}};
+  const jobs=[];
+  chrome.runtime.sendMessage=async msg=>{
+    if(msg.target!=='offscreen') return;
+    if(!opened) return new Promise(()=>{});
+    if(msg.type==='PROCESS') {
+      jobs.push(msg.item.id);
+      await send({type:'JOB_UPDATE',id:msg.item.id,patch:{phase:'Menyiapkan sesi pemutaran…'}},engine);
+    }
+    return {ok:true,engineId:'tab'};
+  };
+  const {id}=await send({type:'ENQUEUE',item});
+  await new Promise(resolve=>setTimeout(resolve,1300));
+  assert.deepEqual(jobs,[id]);
+  assert.equal((await state()).queue[0].phase,'Menyiapkan sesi pemutaran…');
 });
 
 test('Pemulihan setelah restart: mesin hilang dan berkas selesai',async()=>{
