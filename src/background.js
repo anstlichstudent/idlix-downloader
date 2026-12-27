@@ -35,7 +35,7 @@ function ensureInit() {
 }
 
 async function init() {
-  await chrome.storage.local.setAccessLevel({ accessLevel: 'TRUSTED_CONTEXTS' });
+  await chrome.storage.local.setAccessLevel?.({ accessLevel: 'TRUSTED_CONTEXTS' });
   const stored = await chrome.storage.local.get(STORE_KEY);
   queue = Array.isArray(stored[STORE_KEY]) ? stored[STORE_KEY] : [];
   const migrate = queue.some(item => Object.hasOwn(item, 'pageUrl'));
