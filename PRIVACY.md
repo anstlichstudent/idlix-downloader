@@ -1,4 +1,4 @@
-# Privasi IDLIX Downloader 1.3.0
+# Privasi IDLIX Downloader 1.3.1
 
 Ekstensi membaca alamat halaman IDLIX untuk mengenali film, serial, dan episode. Saat popup dibuka, detail judul diambil dari IDLIX dan gambar latar dimuat dari `image.tmdb.org`. Permintaan ini mengungkap alamat IP serta identitas gambar kepada penyedia gambar.
 

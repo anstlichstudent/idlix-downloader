@@ -6,13 +6,13 @@
 
 Ekstensi Chrome dan Chromium untuk menyimpan **satu film atau episode sebagai MP4**. Jika tersedia, subtitle Indonesia disertakan di dalam video dan bisa dinyalakan atau dimatikan di pemutar.
 
-**Versi 1.3.0 · Kandidat rilis · Chrome/Chromium desktop 116+**
+**Versi 1.3.1 · Kandidat rilis · Chrome/Chromium desktop 116+**
 
 Proyek independen, tidak berafiliasi dengan IDLIX. Gunakan hanya untuk konten yang Anda miliki atau yang diizinkan untuk diunduh. Patuhi ketentuan situs dan batas akun. Media terenkripsi tidak didukung.
 
 ## Pasang dalam 3 langkah
 
-1. **[Unduh IDLIX Downloader 1.3.0 (.zip)](https://github.com/anstlichstudent/idlix-downloader/releases/download/v1.3.0/idlix-downloader-1.3.0.zip)** atau pilih paket dari [halaman Releases](https://github.com/anstlichstudent/idlix-downloader/releases). Pilih `idlix-downloader-1.3.0.zip`, bukan arsip *Source code*.
+1. **[Unduh IDLIX Downloader 1.3.1 (.zip)](https://github.com/anstlichstudent/idlix-downloader/releases/download/v1.3.1/idlix-downloader-1.3.1.zip)** atau pilih paket dari [halaman Releases](https://github.com/anstlichstudent/idlix-downloader/releases). Pilih `idlix-downloader-1.3.1.zip`, bukan arsip *Source code*.
 2. **Ekstrak ZIP** ke folder tetap, misalnya `Documents/IDLIX-Downloader`. Cari folder yang langsung berisi `manifest.json`, `icons/`, dan `src/`. Untuk ZIP dari tombol Code, biasanya ada satu folder tambahan bernama `idlix-downloader-main`.
 3. Buka `chrome://extensions` di bilah alamat Chrome. Aktifkan **Developer mode / Mode developer**, klik **Load unpacked / Muat yang tidak dipaketkan**, lalu pilih folder yang berisi `manifest.json`.
 
@@ -83,7 +83,7 @@ npm audit
 npm run build
 ```
 
-`npm run build` menjalankan tes, memeriksa manifest, ID ekstensi, ikon, sintaks JavaScript, dan hash mux.js, lalu memverifikasi setiap file ZIP. Hasilnya ada di `dist/` beserta checksum SHA-256. Bandingkan hasil `Get-FileHash dist/idlix-downloader-1.3.0.zip` dengan berkas `.sha256` yang disertakan.
+`npm run build` menjalankan tes, memeriksa manifest, ID ekstensi, ikon, sintaks JavaScript, dan hash mux.js, lalu memverifikasi setiap file ZIP. Hasilnya ada di `dist/` beserta checksum SHA-256. Bandingkan hasil `Get-FileHash dist/idlix-downloader-1.3.1.zip` dengan berkas `.sha256` yang disertakan.
 
 Untuk menjalankan tes saja, gunakan `npm test`. Data uji MP4 sintetis dapat dibuat ulang dengan `node tests/fixtures/generate.mjs`. Tes antrean memakai simulasi API Chrome. Sebelum rilis, uji juga pemasangan bersih, pembatalan, restart browser, unduhan penuh yang diizinkan, audio, subtitle, dan perpindahan posisi di VLC.
 
