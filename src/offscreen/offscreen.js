@@ -22,13 +22,19 @@ const saved = new Map();
 // Listener pesan
 // ---------------------------------------------------------------------------
 
+const engineId = crypto.randomUUID();
+window.addEventListener('pagehide', () => {
+  if (job) postToBackground({ type: 'JOB_ERROR', id: job.id, error: 'Tab mesin unduhan ditutup. Klik "Coba lagi".' });
+});
+
 chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   if (!msg || msg.target !== 'offscreen' || sender.id !== chrome.runtime.id || sender.tab) return;
   switch (msg.type) {
     case 'PING':
-      sendResponse({ ok: true, runningId: job ? job.id : null });
+      sendResponse({ ok: true, engineId, runningId: job ? job.id : null });
       return;
     case 'PROCESS':
+      if (msg.engineId !== engineId) return;
       startJob(msg.item);
       sendResponse({ ok: true });
       return;

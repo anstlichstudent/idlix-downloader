@@ -168,9 +168,9 @@ async function pump() {
     broadcast();
     updateBadge();
 
-    await ensureOffscreen();
+    const engineId = await ensureOffscreen();
     if (next.cancelRequested) return await markCanceled(next);
-    const res = await sendToOffscreen({ type: 'PROCESS', item: clone(next) });
+    const res = await sendToOffscreen({ type: 'PROCESS', engineId, item: clone(next) });
     if (!res || !res.ok) throw new Error('Mesin unduhan tidak menerima perintah.');
   } catch (err) {
     const item = queue.find((i) => i.id === activeId);
@@ -341,7 +341,12 @@ async function hasOffscreenDocument() {
 }
 
 async function ensureOffscreen() {
-  if (!(await hasOffscreenDocument())) {
+  if (typeof chrome.offscreen?.createDocument !== 'function') {
+    const engine = await sendToOffscreen({ type: 'PING' });
+    if (engine?.ok) return engine.engineId;
+    if (!chrome.tabs?.create) throw new Error('Browser tidak mendukung tab mesin unduhan.');
+    await chrome.tabs.create({ url: chrome.runtime.getURL(OFFSCREEN_PATH), active: false });
+  } else if (!(await hasOffscreenDocument())) {
     try {
       await chrome.offscreen.createDocument({
         url: OFFSCREEN_PATH,
@@ -354,7 +359,7 @@ async function ensureOffscreen() {
   }
   for (let i = 0; i < 60; i++) {
     const res = await sendToOffscreen({ type: 'PING' });
-    if (res && res.ok) return;
+    if (res?.ok) return res.engineId;
     await sleep(100);
   }
   throw new Error('Dokumen latar belakang tidak merespons.');

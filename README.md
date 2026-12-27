@@ -35,7 +35,7 @@ Anda tidak perlu memasang Node.js, FFmpeg, atau aplikasi pendamping untuk memaka
 4. Klik **Unduh MP4**. Tunggu persiapan sesi, lalu lihat progres di **Antrean unduhan**. Anda dapat menambahkan judul lain; ekstensi memprosesnya satu per satu.
 5. Setelah status **Selesai**, klik ikon folder di popup atau buka `chrome://downloads`. Berkas muncul di Chrome Downloads pada tahap penyimpanan akhir.
 
-Popup dan tab boleh ditutup, tetapi **biarkan Chrome tetap berjalan**. Ekstensi dapat membuka tab IDLIX sementara untuk menyiapkan atau memperbarui sesi. Sediakan ruang kosong untuk berkas sementara dan hasil akhir, idealnya lebih dari dua kali perkiraan ukuran video.
+Popup boleh ditutup. **Biarkan browser tetap berjalan**. Jika browser tidak mendukung `chrome.offscreen`, ekstensi membuka tab **IDLIX Downloader — Mesin Unduhan**. Biarkan tab ini terbuka sampai antrean selesai. Ekstensi juga dapat membuka tab IDLIX sementara untuk menyiapkan atau memperbarui sesi. Sediakan ruang kosong untuk berkas sementara dan hasil akhir, idealnya lebih dari dua kali perkiraan ukuran video.
 
 ### Subtitle dan pemutaran
 

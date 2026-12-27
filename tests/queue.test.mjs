@@ -6,17 +6,23 @@ const popup='src/popup/popup.html';
 const engine='src/offscreen/offscreen.html';
 const item={origin:'https://z4.idlixku.com',quality:1080,contentId:crypto.randomUUID(),apiType:'movie',contentType:'movie'};
 
-async function worker(initial=[]) {
+async function worker(initial=[], {offscreen=true}={}) {
   let receive, stored=initial, saves=0;
   const event={addListener(){}};
   globalThis.chrome={
     runtime:{id:'test',getURL:path=>base+path,getContexts:async()=>[{}],
       onMessage:{addListener(fn){receive=fn;}},onStartup:event,onInstalled:event,
-      sendMessage:async msg=>({ok:true,runningId:null})},
+      sendMessage:async msg=>({ok:true,engineId:'native',runningId:null})},
+    offscreen:{async createDocument(){}},
     storage:{local:{async setAccessLevel(){},get:async()=>({idlixQueue:stored}),async set(data){stored=structuredClone(data.idlixQueue);}}},
     action:{setBadgeText(){},setBadgeBackgroundColor(){}},
     downloads:{onChanged:event,download:async()=>++saves,search:async()=>[{state:'complete'}]}
   };
+  if(!offscreen) {
+    delete chrome.runtime.getContexts;
+    delete chrome.offscreen;
+    delete chrome.storage.local.setAccessLevel;
+  }
   await import(`../src/background.js?test=${crypto.randomUUID()}`);
   const send=(msg,from=popup)=>new Promise(resolve=>{
     const accepted=receive({target:'background',...msg},{id:'test',url:base+from},resolve);
@@ -24,6 +30,28 @@ async function worker(initial=[]) {
   });
   return {send,state:()=>send({type:'GET_STATE'}),saves:()=>saves};
 }
+
+test('Tanpa offscreen, tab mesin menerima unduhan dan dipakai lagi saat mencoba ulang',async()=>{
+  const {send,state}=await worker([],{offscreen:false});
+  const tabs=[], jobs=[];
+  chrome.tabs={async create(options){tabs.push(options);return {id:7};}};
+  chrome.runtime.sendMessage=async msg=>{
+    if(msg.target!=='offscreen') return;
+    if(!tabs.length) throw new Error('Could not establish connection. Receiving end does not exist.');
+    if(msg.type==='PROCESS' && msg.engineId==='tab') jobs.push(msg.item.id);
+    return {ok:true,engineId:'tab'};
+  };
+  const {id}=await send({type:'ENQUEUE',item});
+  await new Promise(resolve=>setTimeout(resolve,10));
+  assert.equal((await state()).queue[0].error,null);
+  assert.deepEqual(tabs,[{url:base+engine,active:false}]);
+  assert.deepEqual(jobs,[id]);
+  await send({type:'JOB_ERROR',id,error:'Terputus'},engine);
+  await send({type:'RETRY',id});
+  await new Promise(resolve=>setTimeout(resolve,10));
+  assert.deepEqual(jobs,[id,id]);
+  assert.equal(tabs.length,1);
+});
 
 test('Pemulihan setelah restart: mesin hilang dan berkas selesai',async()=>{
   const lost=await worker([{...item,id:'a',status:'downloading'}]);
